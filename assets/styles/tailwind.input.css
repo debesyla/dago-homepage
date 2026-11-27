@@ -6,3 +6,43 @@
    Add a line here if a second HTML page is ever introduced. */
 @import "tailwindcss" source(none);
 @source "../../index.html";
+
+/* Homepage specific */
+#theme {
+   background: hsl(var(--black));
+
+	& legend {
+		float: left;
+		font-weight: normal;
+      opacity: .4;
+      padding-right: 1ch;
+	}
+
+	& label {
+		margin-left: 1ch;
+		text-decoration: underline;
+		text-decoration-color: hsl(var(--theme) / .5);
+		text-decoration-thickness: .125em;
+		text-underline-offset: .125em;
+
+		&:hover {
+         text-decoration-style: dashed;
+      }
+
+		&:has(:checked) {
+			text-decoration: none;
+
+			&::before {
+            content: "[";
+         }
+			&::after  {
+            content: "]";
+         }
+		}
+
+		&:has(:focus-visible) {
+			outline: 2px solid currentColor;
+			outline-offset: 3px;
+		}
+	}
+}
