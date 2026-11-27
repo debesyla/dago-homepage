@@ -1,6 +1,6 @@
 /*
  * dago.css
- * updated: 20260901
+ * updated: 20261127
  */
 
 /* Base */
@@ -116,6 +116,11 @@ pre code {
 	background: none;
 }
 
+iframe {
+	display: block;
+	max-width: 100%;
+}
+
 table {
 	border-collapse: collapse;
 	width: 100%;
@@ -132,8 +137,15 @@ th {
 	background: hsl(var(--black, #222) / 0.65);
 }
 
-:where(p, ul, ol, pre) + :is(p, ul, ol, pre) {
+:where(p, ul, ol, pre, blockquote, figure, table, details, iframe, img, picture, video)
+	+ :is(p, ul, ol, pre, blockquote, figure, table, details, iframe, img, picture, video) {
 	margin-top: 1.25em;
+}
+
+hr {
+	border: 0;
+	border-top: 1px solid hsl(var(--theme, #ffbf00) / 0.35);
+	margin: 2.5em 0;
 }
 
 button,
