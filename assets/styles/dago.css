@@ -124,12 +124,15 @@ iframe {
 table {
 	border-collapse: collapse;
 	width: 100%;
+	width: -moz-available;
+	width: -webkit-fill-available;
+	width: stretch;
 }
 
 th,
 td {
 	border: 1px solid hsl(var(--theme, #ffbf00) / 0.35);
-	padding: 0.2em 0.4em;
+	padding: 0.35em 0.6em;
 	text-align: left;
 }
 
@@ -137,8 +140,8 @@ th {
 	background: hsl(var(--black, #222) / 0.65);
 }
 
-:where(p, ul, ol, pre, blockquote, figure, table, details, iframe, img, picture, video)
-	+ :is(p, ul, ol, pre, blockquote, figure, table, details, iframe, img, picture, video) {
+:where(p, ul, ol, pre, blockquote, figure, table, .table-container, details, iframe, img, picture, video)
+	+ :is(p, ul, ol, pre, blockquote, figure, table, .table-container, details, iframe, img, picture, video) {
 	margin-top: 1.25em;
 }
 
@@ -235,6 +238,18 @@ details pre {
 	margin: 0;
 	border: 0;
 	max-height: 28rem;
+}
+
+details > :not(summary, pre) {
+	margin-inline: 0.85rem;
+}
+
+details > summary + :not(pre) {
+	margin-top: 0.85rem;
+}
+
+details > :last-child:not(summary, pre) {
+	margin-bottom: 0.85rem;
 }
 
 
