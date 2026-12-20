@@ -140,6 +140,13 @@ th {
 	background: hsl(var(--black, #222) / 0.65);
 }
 
+/* Number columns: put .num on th/td */
+.num {
+	text-align: right;
+	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
+}
+
 :where(p, ul, ol, pre, blockquote, figure, table, .table-container, details, iframe, img, picture, video)
 	+ :is(p, ul, ol, pre, blockquote, figure, table, .table-container, details, iframe, img, picture, video) {
 	margin-top: 1.25em;
